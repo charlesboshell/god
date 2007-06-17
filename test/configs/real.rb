@@ -8,7 +8,7 @@ God.meddle do |god|
   god.interval = 5 # seconds
   
   god.watch do |w|
-    w.name = "gravatar2-mongrel-3000"
+    w.name = "local-3000"
     w.cwd = RAILS_ROOT
     w.start = "mongrel_rails start -P ./log/mongrel.pid -d"
     w.stop = "mongrel_rails stop -P ./log/mongrel.pid"
@@ -25,7 +25,13 @@ God.meddle do |god|
     w.restart_if do |restart|
       restart.condition(:memory_usage) do |c|
         c.pid_file = pid_file
-        c.above = 10 # kb
+        c.above = (50 * 1024) # 50mb
+        c.times = [3, 5]
+      end
+      
+      restart.condition(:cpu_usage) do |c|
+        c.pid_file = pid_file
+        c.above = 10 # percent
         c.times = [3, 5]
       end
     end

@@ -11,8 +11,6 @@ module God
       end
       
       def prepare
-        p self.times.class
-        
         if self.times.kind_of?(Integer)
           self.times = [self.times, self.times]
         end
